@@ -1,5 +1,11 @@
 # @proxlane/gateway
 
+## 0.22.2
+
+### Patch Changes
+
+- [#488](https://github.com/proxlane/proxlane/pull/488) [`752f2be`](https://github.com/proxlane/proxlane/commit/752f2be088ca55caa169bd78b30986fa5af0783b) Thanks [@scarsam](https://github.com/scarsam)! - The image carries cross-spawn 7.1.2, clear of two Windows-only advisories that reached it through the MCP SDK.
+
 ## 0.22.1
 
 ### Patch Changes
