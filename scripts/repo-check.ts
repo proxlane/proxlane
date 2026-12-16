@@ -2616,6 +2616,11 @@ function matchesOwner(pattern: string, file: string): boolean {
 		// which nothing schedules, so its age says nothing about whether the weekly job covers
 		// this adapter, which is all this asks. See ACCOUNT_FIXTURES.
 		if (isAccountFixture(basename(f, '.json'))) continue;
+		// Not aged either: an adapter under `_dev/`. It is out of `REGISTRY` and out of the weekly
+		// matrix BY DECISION (`plan.md` §18, permission not yet in writing), so "the weekly job is
+		// not covering it" is true and already known. Aging it turned `main` red four months after
+		// the decision, for a fact this check exists to surface and that nobody had forgotten.
+		if (f.includes('/_dev/')) continue;
 		const days = Math.floor((now - ms) / 86_400_000);
 		if (days > MAX_AGE_DAYS) stale.push(`${f} (${days}d)`);
 	}
